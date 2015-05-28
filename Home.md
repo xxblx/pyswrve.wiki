@@ -8,7 +8,7 @@ pyswrve is Free & OpenSource Software (MIT License)
 
 If item without link right now then it in TODO.
 
-* API
+* [API](https://github.com/xxblx/pyswrve/wiki/API)
 * Downloader
 * DataSelector 
 * Other 
