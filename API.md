@@ -25,6 +25,7 @@ It's core class for working with Swrve Export API
   * [get_payload_lst](https://github.com/xxblx/pyswrve/wiki/API#get_payload_lst)
   * [get_evt_stat](https://github.com/xxblx/pyswrve/wiki/API#get_evt_stat)
 * [Items Sales](https://github.com/xxblx/pyswrve/wiki/API#items-sales)
+  * [get_item_sales](https://github.com/xxblx/pyswrve/wiki/API#get_item_sales)
 * [Segments](https://github.com/xxblx/pyswrve/wiki/API#segments)
   * [get_segment_lst](https://github.com/xxblx/pyswrve/wiki/API#get_segment_lst)
 
@@ -113,6 +114,11 @@ All params and dates located in s.defaults.
 !!! [Read about KPI in Swrve Docs](http://docs.swrve.com/user-documentation/analytics/37455267/) !!!
 
 ### get_kpi
+
+Request KPI data from Swrve. 
+
+Return list. 
+
 ```python
 s.get_kpi(factor, with_date=True, currency=None, params=None, tax=None)
 ```
@@ -150,6 +156,8 @@ If you don't want to use self.defaults in request for a some reasons you can set
 
 Same as previous (all args are same too) but every value will be divided into DAU. So you get average value for one user. 
 
+Return list. 
+
 Example: 
 ```python
 s.set_param('currency', 'some_ingame_currency')
@@ -165,7 +173,9 @@ s.get_kpi_dau('currency_given')
 
 ### get_few_kpi 
 
-Get not one factor, method need list with factors. 
+Get not one factor, method need list with factors.
+
+Return list.
 ```python
 s.get_few_kpi(factor_lst, with_date=True, per_user=False, currency=None, params=None, tax=None)
 ```
@@ -244,7 +254,27 @@ s.get_evt_stat('SendCar', 'player_level', '3', payload_sum=True)
 
 ## Items Sales 
 
-TODO
+### get_item_sales
+Request count of items sales operations or revenue from sales of those items.
+
+Return dict where key is 'item name - currency'.
+
+```python
+s.get_item_sales(item=None, tag=None, currency=None, revenue=True, with_date=True, per_user=False, params=None)
+```
+
+You can set item name or tag for items group. If revenue == True method returns revenue from sales, else count of sales operations. If currency not set method returns data for all currencies. 
+
+```python
+s.get_item_sales('BlackTea')
+{'BlackTea - USD': [['D-2015-05-27', 1]], 'BlackTea -RUB': [['D-2015-05-27', 50]]}
+s.get_item_sales('GreenTea')
+{'GreenTea - USD': [['D-2015-05-27', 2]], 'GreenTea -RUB': [['D-2015-05-27', 100]]}
+
+s.get_item_sales(tag='Tea')
+{'BlackTea - USD': [['D-2015-05-27', 1]], 'BlackTea -RUB': [['D-2015-05-27', 50]], 
+'GreenTea - USD': [['D-2015-05-27', 2]], 'GreenTea -RUB': [['D-2015-05-27', 100]]}
+```
 
 ## Segments 
 
