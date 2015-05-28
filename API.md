@@ -178,6 +178,36 @@ s.get_few_kpi(['dau', 'dpu', 'currency_given'], per_user=True)
 
 ## Events
 
+### get_evt_lst
+This method request list of all events from swrve 
+```python
+s.get_evt_lst(q=None, nq=None, params=None)
+```
+* q - str or list with match queries 
+* nq - str or list with NOT match queries 
+
+Example:
+```python
+s.get_evt_lst('Send')
+['SendTrain', 'SendAirPlane', 'SendCar']
+s.get_evt_lst('seND', 'CAR')  # queries are not case-sensitive
+['SendTrain', 'SendAirPlane']
+s.get_evt_lst(['Send', 'Car'])
+['SendCar']
+```
+
+### get_payload_lst
+```python
+s.get_payload_lst(ename, q=None, nq=None, params=None)
+```
+* ename - event name 
+```python
+s.get_payload_lst('SendCar')
+['player_level', 'car_model']
+```
+* q & nq are similar to get_evt_lst 
+
+### get_evt_stat
 TODO
 
 ## Items Sales 
