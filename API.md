@@ -13,7 +13,7 @@ It's core class for working with Swrve Export API
 
 On object creation you can set few params 
 
-```
+```python
 s = pyswrve.API(api_key=None, personal_key=None, history=None, 
                 start=None, stop=None, segment=None, section=None)
 ```
@@ -64,7 +64,7 @@ s = pyswrve.API(section='OtherVersion')  # will load params from [OtherVersion] 
 
 ### set_param 
 This method allow to you set every param manually
-```
+```python
 s.set_param('param', 'value')
 ...
 # Example
@@ -75,18 +75,55 @@ s.set_param('currency', 'USD')
 
 ### set_dates
 This method allow to you quick & easy set dates
-```
+```python
 s.set_dates(start='2015-01-31', stop='2015-03-31') 
 # Data will grub since Jan 31 2015 up to Mar 31 2015
 ```
 Other way - set period ('day', 'week', 'month', 'year') and period_count
-```
+```python
 # Today is 2015-05-28
 s.set_dates(period='week', period_count=2)
 # Will set dates for last to weeks: since 2015-05-13 up to 2015-05-27
-'''
+```
 If you set period, today date specially not include, because it contain partial data. But if you need today you can use set_dates. 
+
+All params and dates located in s.defaults. 
 
 ## KPI
 
-TODO
+!!! [Read about KPI in Swrve Docs](http://docs.swrve.com/user-documentation/analytics/37455267/) !!!
+
+### get_kpi
+```python
+s.get_kpi(factor, with_date=True, currency=None, params=None, 
+                tax=None)
+```
+* factor - KPI factor. You can quick check factors with attribute kpi_factors 
+```python
+>>> s.kpi_factors
+('dau', 'mau', 'dau_mau', 'new_users', 'dpu', 'conversion', 'dollar_revenue', 'currency_spent', 'currency_spent_dau', 'currency_purchased', 'currency_purchased_dau', 'currency_given', 'items_purchased', 'items_purchased_dau', 'session_count', 'avg_session_length', 'arpu_daily', 'arppu_daily', 'arpu_monthly', 'arppu_monthly', 'avg_playtime', 'day30_retention', 'day1_reengagement', 'day1_retention', 'day3_reengagement', 'day3_retention', 'day7_reengagement', 'day7_retention')
+```
+Some of factors are taxable. That mean distributor can get some percent of your revenue, for example [AppStore gives you 70% of revenue and get 30% to itself](https://developer.apple.com/programs/ios/distribute.html). It's normal. What factors are taxable see with kpi_taxable attribute
+```python
+>>> s.kpi_taxable
+('dollar_revenue', 'arpu_daily', 'arppu_daily', 'arpu_monthly', 'arppu_monthly')
+```
+
+Swrve Export API returns full revenue without tax subtraction. By default method get_kpi too, but you can set tax=0.3 and method will show 0.7`*`revenue = (1 - revenue`*`0.3). 
+
+* currency - USD, Gold, etc... any currency which you use in yours project. Some KPI needs to set currency.
+
+* with_date - return or not date for value. If you request DAU by 2015-05-21 - 2015-05-28, if with_date == True method returns something like
+```
+[[D-2015-05-21, 102], [D-2015-05-22, 107], ... [D-2015-05-29, 98]]
+```
+D - granularity. Links to Swrve Docs posted above. See them to read about standart swrve params. 
+If with_date == False:
+```
+[102, 107, 98]
+```
+
+* params 
+If you don't want to use self.defaults in request for a some reasons you can set params == { 'dict with other params' }. 
+
+
