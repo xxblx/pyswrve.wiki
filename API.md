@@ -118,12 +118,14 @@ Swrve Export API returns full revenue without tax subtraction. By default method
 [[D-2015-05-21, 102], [D-2015-05-22, 107], ... [D-2015-05-29, 98]]
 ```
 D - granularity. Links to Swrve Docs posted above. See them to read about standart swrve params. 
-If with_date == False:
+
+Else if with_date == False:
 ```
 [102, 107, 98]
 ```
 
 * params 
+
 If you don't want to use self.defaults in request for a some reasons you can set params == { 'dict with other params' }. 
 
 
