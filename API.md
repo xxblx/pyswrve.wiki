@@ -26,6 +26,7 @@ It's core class for working with Swrve Export API
   * [get_evt_stat](https://github.com/xxblx/pyswrve/wiki/API#get_evt_stat)
 * [Items Sales](https://github.com/xxblx/pyswrve/wiki/API#items-sales)
 * [Segments](https://github.com/xxblx/pyswrve/wiki/API#segments)
+  * [get_segment_lst](https://github.com/xxblx/pyswrve/wiki/API#get_segment_lst)
 
 ## Init 
 
@@ -46,7 +47,7 @@ Thoose two params are required if you didn't save them to conf file
 
 * start & stop - dates since 'start' up to 'stop'
 
-* segment - segment from Swrve Dashboard - Setup - Segments. If you set segment all collected data will be for this segment only. Want to 'delete' segment param at grub data for all users? That's easy, set segment=None. 
+* segment - segment from Swrve Dashboard - Manage - Segments. If you set segment all collected data will be for this segment only. Want to 'delete' segment param at grub data for all users? That's easy, set segment=None. 
 
 Read more about history, start/stop & segment in [Swrve Export API docs](http://docs.swrve.com/developer-documentation/api-guides/non-client-apis/38838468/#KPI_Export).
 
@@ -219,4 +220,17 @@ TODO
 
 ## Segments 
 
-TODO
+### get_segment_lst
+
+```python
+s.get_segment_lst(q=None, nq=None, params=None)
+```
+This method returns list of segments added into app in Swrve Dashboard - Manage - Segments.
+
+Like in get_evt_lst with q and nq you can set match and not match queries. 
+```python
+s.get_segment_lst('level')
+['Levels01-10', 'Levels11-20']
+s.get_segment_lst('level', '20')
+['Levels01-10']
+```
