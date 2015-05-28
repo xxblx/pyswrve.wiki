@@ -134,7 +134,7 @@ Same as previous (all args are same too) but every value will be divided into DA
 Example: 
 ```python
 s.set_param('currency', 'some_ingame_currency')
-s.set_dates('2015-05-27', '2015-05-27')s.s
+s.set_dates('2015-05-27', '2015-05-27')
 s.get_kpi('currency_given')
 [[u'D-2015-05-27', 2000.0]]
 s.get_kpi('dau')
@@ -146,7 +146,7 @@ s.get_kpi_dau('currency_given')
 
 ### get_few_kpi 
 
-Get not one factor, method get list with factors. 
+Get not one factor, method need list with factors. 
 ```python
 s.get_few_kpi(factor_lst, with_date=True, per_user=False, currency=None, params=None, tax=None)
 ```
@@ -160,3 +160,15 @@ s.get_few_kpi(['dau', 'dpu', 'currency_given'])
 s.get_few_kpi(['dau', 'dpu', 'currency_given'], per_user=True)
 [[u'D-2015-05-27', 1.0, 0.12, 20.0]]
 ```
+
+## Events
+
+TODO
+
+## Items Sales 
+
+TODO
+
+## Segments 
+
+TODO
