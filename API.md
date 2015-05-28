@@ -267,13 +267,13 @@ You can set item name or tag for items group. If revenue == True method returns 
 
 ```python
 s.get_item_sales('BlackTea')
-{'BlackTea - USD': [['D-2015-05-27', 1]], 'BlackTea -RUB': [['D-2015-05-27', 50]]}
+{'BlackTea - USD': [['D-2015-05-27', 1]], 'BlackTea - RUB': [['D-2015-05-27', 50]]}
 s.get_item_sales('GreenTea')
-{'GreenTea - USD': [['D-2015-05-27', 2]], 'GreenTea -RUB': [['D-2015-05-27', 100]]}
+{'GreenTea - USD': [['D-2015-05-27', 2]], 'GreenTea - RUB': [['D-2015-05-27', 100]]}
 
 s.get_item_sales(tag='Tea')
-{'BlackTea - USD': [['D-2015-05-27', 1]], 'BlackTea -RUB': [['D-2015-05-27', 50]], 
-'GreenTea - USD': [['D-2015-05-27', 2]], 'GreenTea -RUB': [['D-2015-05-27', 100]]}
+{'BlackTea - USD': [['D-2015-05-27', 1]], 'BlackTea - RUB': [['D-2015-05-27', 50]], 
+'GreenTea - USD': [['D-2015-05-27', 2]], 'GreenTea - RUB': [['D-2015-05-27', 100]]}
 ```
 
 ## Segments 
