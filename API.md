@@ -212,7 +212,26 @@ s.get_payload_lst('SendCar')
 * q & nq are similar to get_evt_lst 
 
 ### get_evt_stat
-TODO
+This method requests events triggering count with (or without) payload key. 
+
+Return dict. If with payload, keys are payload's values, else key is an event name.
+
+```python
+s.get_evt_stat(ename=None, payload=None, payload_val=None, payload_sum=None, with_date=True, per_user=False, params=None)
+```
+* ename - event's name
+* payload - payload's name
+* payload_val - value for selected payload
+* payload_sum - aggregate (sum) values by period
+```python
+s.get_evt_stat('SendCar')
+{'SendCar': [[u'D-2015-05-27', 5.0]]}
+s.get_evt_stat('SendCar', 'player_level')
+{'1': [[u'D-2015-05-27', 0]], '2': [[u'D-2015-05-27', 3]], '3': [[u'D-2015-05-27', 2]]}
+# Key - level, value list with information about sent by player cars for every date
+s.get_evt_stat('SendCar', 'player_level', '3')
+{'3': [[u'D-2015-05-27', 2]]}
+```
 
 ## Items Sales 
 
