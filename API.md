@@ -147,11 +147,12 @@ s.get_kpi_dau('currency_given')
 ### get_few_kpi 
 
 Get not one factor, method get list with factors. 
-```
+```python
 s.get_few_kpi(factor_lst, with_date=True, per_user=False, currency=None, params=None, tax=None)
 ```
 * per_user - set what method will collect data get_kpi or get_kpi_dau 
 
+```python
 s.get_few_kpi(['dau', 'dpu', 'currency_given'])
 [[u'D-2015-05-27', 100.0, 12.0, 2000.0]]
 
