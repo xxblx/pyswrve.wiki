@@ -225,12 +225,21 @@ s.get_evt_stat(ename=None, payload=None, payload_val=None, payload_sum=None, wit
 * payload_sum - aggregate (sum) values by period
 ```python
 s.get_evt_stat('SendCar')
-{'SendCar': [[u'D-2015-05-27', 5.0]]}
+{'SendCar': [[u'D-2015-05-27', 5]]}
 s.get_evt_stat('SendCar', 'player_level')
 {'1': [[u'D-2015-05-27', 0]], '2': [[u'D-2015-05-27', 3]], '3': [[u'D-2015-05-27', 2]]}
 # Key - level, value list with information about sent by player cars for every date
 s.get_evt_stat('SendCar', 'player_level', '3')
 {'3': [[u'D-2015-05-27', 2]]}
+
+### ### ###
+s.set_dates('2015-05-25', '2015-05-27')
+s.get_evt_stat('SendCar')
+{'SendCar': [[u'D-2015-05-25', 2], [u'D-2015-05-26', 7], [u'D-2015-05-27', 5]]}
+s.get_evt_stat('SendCar', 'player_level', '3')
+{'3': [[u'D-2015-05-25', 1], [u'D-2015-05-27', 4], [u'D-2015-05-27', 2]]}
+s.get_evt_stat('SendCar', 'player_level', '3', payload_sum=True)
+{'3': 7}
 ```
 
 ## Items Sales 
