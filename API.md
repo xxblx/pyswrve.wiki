@@ -21,6 +21,9 @@ It's core class for working with Swrve Export API
   * [get_kpi_dau](https://github.com/xxblx/pyswrve/wiki/API#get_kpi_dau)
   * [get_few_kpi](https://github.com/xxblx/pyswrve/wiki/API#get_few_kpi)
 * [Events](https://github.com/xxblx/pyswrve/wiki/API#events)
+  * [get_evt_lst](https://github.com/xxblx/pyswrve/wiki/API#get_evt_lst)
+  * [get_payload_lst](https://github.com/xxblx/pyswrve/wiki/API#get_payload_lst)
+  * [get_evt_stat](https://github.com/xxblx/pyswrve/wiki/API#get_evt_stat)
 * [Items Sales](https://github.com/xxblx/pyswrve/wiki/API#items-sales)
 * [Segments](https://github.com/xxblx/pyswrve/wiki/API#segments)
 
