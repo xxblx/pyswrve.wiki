@@ -95,8 +95,7 @@ All params and dates located in s.defaults.
 
 ### get_kpi
 ```python
-s.get_kpi(factor, with_date=True, currency=None, params=None, 
-                tax=None)
+s.get_kpi(factor, with_date=True, currency=None, params=None, tax=None)
 ```
 * factor - KPI factor. You can quick check factors with attribute kpi_factors 
 ```python
@@ -128,4 +127,35 @@ Else if with_date == False:
 
 If you don't want to use self.defaults in request for a some reasons you can set params == { 'dict with other params' }. 
 
+### get_kpi_dau 
 
+Same as previous (all args are same too) but every value will be divided into DAU. So you get average value for one user. 
+
+Example: 
+```python
+s.set_param('currency', 'some_ingame_currency')
+s.set_dates('2015-05-27', '2015-05-27')s.s
+s.get_kpi('currency_given')
+[[u'D-2015-05-27', 2000.0]]
+s.get_kpi('dau')
+[[u'D-2015-05-27', 100.0]]
+s.get_kpi_dau('currency_given')
+[[u'D-2015-05-27', 20.0]]
+# 2000 - for all users, 100 - users, 2000 / 100 = 20 - average for one user 
+```
+
+### get_few_kpi 
+
+Get not one factor, method get list with factors. 
+```
+s.get_few_kpi(factor_lst, with_date=True, per_user=False, currency=None, params=None, tax=None)
+```
+* per_user - set what method will collect data get_kpi or get_kpi_dau 
+
+s.get_few_kpi(['dau', 'dpu', 'currency_given'])
+[[u'D-2015-05-27', 100.0, 12.0, 2000.0]]
+
+# with per_user=True every factor will be divided with DAU
+s.get_few_kpi(['dau', 'dpu', 'currency_given'], per_user=True)
+[[u'D-2015-05-27', 1.0, 0.12, 20.0]]
+```
