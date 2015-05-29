@@ -5,7 +5,7 @@ import pyswrve
 s = pyswrve.API()
 ```
 
-pyswrve.API = pyswrve.api.SwrveSession, it imported as API in __init_.py. 
+pyswrve.API = pyswrve.api.SwrveSession, it imported as API in __init__.py. 
 
 It's core class for working with Swrve Export API
 
@@ -282,6 +282,8 @@ s.get_item_sales(tag='Tea')
 ### get_res_lst
 Request list with all in-app resources from swrve by some dates period. 
 With GET request returns list where all elements are dicts. Every dict in a one resource's details. By default method don't saves full dicts, method saves only resources uids, but you can easy set what you want to save (some key or full dict) with return_key arg. 
+
+Return list. 
 ```python
 s.get_res_lst(q=None, nq=None, in_keys=None, not_in_keys=None, 
               have_key=None, havent_key=None, return_key='uid', params=None)
