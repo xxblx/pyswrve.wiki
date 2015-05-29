@@ -24,8 +24,9 @@ It's core class for working with Swrve Export API
   * [get_evt_lst](https://github.com/xxblx/pyswrve/wiki/API#get_evt_lst)
   * [get_payload_lst](https://github.com/xxblx/pyswrve/wiki/API#get_payload_lst)
   * [get_evt_stat](https://github.com/xxblx/pyswrve/wiki/API#get_evt_stat)
-* [Items Sales](https://github.com/xxblx/pyswrve/wiki/API#items-sales)
+* [Items & Resources](https://github.com/xxblx/pyswrve/wiki/API#items-sales)
   * [get_item_sales](https://github.com/xxblx/pyswrve/wiki/API#get_item_sales)
+  * [get_res_lst](https://github.com/xxblx/pyswrve/wiki/API#get_res_lst)
 * [Segments](https://github.com/xxblx/pyswrve/wiki/API#segments)
   * [get_segment_lst](https://github.com/xxblx/pyswrve/wiki/API#get_segment_lst)
 
@@ -177,7 +178,8 @@ Get not one factor, method need list with factors.
 
 Return list.
 ```python
-s.get_few_kpi(factor_lst, with_date=True, per_user=False, currency=None, params=None, tax=None)
+s.get_few_kpi(factor_lst, with_date=True, per_user=False, 
+              currency=None, params=None, tax=None)
 ```
 * per_user - set what method will collect data get_kpi or get_kpi_dau 
 
@@ -227,7 +229,8 @@ This method requests events triggering count with (or without) payload key.
 Return dict. If with payload, keys are payload's values, else key is an event name.
 
 ```python
-s.get_evt_stat(ename=None, payload=None, payload_val=None, payload_sum=None, with_date=True, per_user=False, params=None)
+s.get_evt_stat(ename=None, payload=None, payload_val=None, payload_sum=None, 
+               with_date=True, per_user=False, params=None)
 ```
 * ename - event's name
 * payload - payload's name
@@ -275,6 +278,19 @@ s.get_item_sales(tag='Tea')
 {'BlackTea - USD': [['D-2015-05-27', 1]], 'BlackTea - RUB': [['D-2015-05-27', 50]], 
 'GreenTea - USD': [['D-2015-05-27', 2]], 'GreenTea - RUB': [['D-2015-05-27', 100]]}
 ```
+
+### get_res_lst
+Request list with all in-app resources from swrve by some dates period. 
+With GET request returns list where all elements are dicts. Every dict in a one resource's details. By default method don't saves full dicts, method saves only resources uids, but you can easy set what you want to save (some key or full dict) with return_key arg. 
+```python
+s.get_res_lst(q=None, nq=None, in_keys=None, not_in_keys=None, 
+              have_key=None, havent_key=None, return_key='uid', params=None)
+```
+
+* q & nq are similar to get_evt_lst.
+* in_keys & not_in_keys - search (or not search) values in what keys, if not specified - search in all keys.
+* have_key & havent_key - save dicts which have (or haven't) some key.
+* return_key - set what key's value to save, by default 'uid'. If return_key=None will be saved full dict.
 
 ## Segments 
 
