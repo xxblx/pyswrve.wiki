@@ -81,6 +81,11 @@ s = pyswrve.API()  # will load params from [defaults] if they exists
 s = pyswrve.API(section='OtherVersion')  # will load params from [OtherVersion] section 
 ```
 
+If you need to load config file from not-standart place (for example, you need to load config file from another system user) use 'conf_path' param.  
+```python
+s = pyswrve.API(conf_path='/home/notme/.pyswrve')
+```
+
 ## Set params 
 
 ### set_param 
