@@ -26,7 +26,6 @@ It's core class for working with Swrve Export API
   * [get_evt_stat](https://github.com/xxblx/pyswrve/wiki/API#get_evt_stat)
 * [Items & Resources](https://github.com/xxblx/pyswrve/wiki/API#items-sales)
   * [get_item_sales](https://github.com/xxblx/pyswrve/wiki/API#get_item_sales)
-  * [get_res_lst](https://github.com/xxblx/pyswrve/wiki/API#get_res_lst)
 * [Segments](https://github.com/xxblx/pyswrve/wiki/API#segments)
   * [get_segment_lst](https://github.com/xxblx/pyswrve/wiki/API#get_segment_lst)
 
