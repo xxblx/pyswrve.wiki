@@ -284,21 +284,6 @@ s.get_item_sales(tag='Tea')
 'GreenTea - USD': [['D-2015-05-27', 2]], 'GreenTea - RUB': [['D-2015-05-27', 100]]}
 ```
 
-### get_res_lst
-Request list with all in-app resources from swrve by some dates period. 
-With GET request returns list where all elements are dicts. Every dict in a one resource's details. By default method don't saves full dicts, method saves only resources uids, but you can easy set what you want to save (some key or full dict) with return_key arg. 
-
-Return list. 
-```python
-s.get_res_lst(q=None, nq=None, in_keys=None, not_in_keys=None, 
-              have_key=None, havent_key=None, return_key='uid', params=None)
-```
-
-* q & nq are similar to get_evt_lst.
-* in_keys & not_in_keys - search (or not search) values in what keys, if not specified - search in all keys.
-* have_key & havent_key - save dicts which have (or haven't) some key.
-* return_key - set what key's value to save, by default 'uid'. If return_key=None will be saved full dict.
-
 ## Segments 
 
 ### get_segment_lst
