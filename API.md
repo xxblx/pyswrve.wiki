@@ -50,7 +50,7 @@ Thoose two params are required if you didn't save them to conf file
 
 * segment - segment from Swrve Dashboard - Manage - Segments. If you set segment all collected data will be for this segment only. Want to 'delete' segment param at grub data for all users? That's easy, set segment=None. 
 
-Read more about history, start/stop & segment in [Swrve Export API docs](http://docs.swrve.com/developer-documentation/api-guides/non-client-apis/38838468/#KPI_Export).
+Read more about history, start/stop & segment in [Swrve Export API docs](https://docs.swrve.com/swrves-apis/non-client-apis/swrve-export-api-guide/#KPI_Export).
 
 ## Config file
 
