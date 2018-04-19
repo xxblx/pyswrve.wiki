@@ -116,7 +116,7 @@ All params and dates located in s.defaults.
 
 ## KPI
 
-!!! [Read about KPI in Swrve Docs](http://docs.swrve.com/user-documentation/analytics/37455267/) !!!
+!!! [Read about KPI in Swrve Docs](https://docs.swrve.com/user-documentation/analytics/intro-to-kpis/#Available_KPIs) !!!
 
 ### get_kpi
 
